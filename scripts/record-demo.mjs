@@ -540,7 +540,12 @@ async function check() {
   const a = d.streams.find((s) => s.codec_type === 'audio');
   const { stdout: vol } = await run('ffmpeg', ['-i', OUT_MP4, '-af', 'volumedetect', '-f', 'null', '-'], { timeout: 120000 })
     .then((r) => ({ stdout: `${r.stdout}${r.stderr}` }), (e) => ({ stdout: `${e.stdout || ''}${e.stderr || ''}` }));
-  console.log(`video: ${v.codec_name} ${v.width}x${v.height} ${eval(v.r_frame_rate).toFixed(0)}fps pix=${v.pix_fmt} range=${v.color_range || 'unknown'}`);
+  const frameRate = (value) => {
+    const [num, den = '1'] = String(value || '').split('/');
+    const n = Number(num), d = Number(den);
+    return Number.isFinite(n) && Number.isFinite(d) && d !== 0 ? n / d : 0;
+  };
+  console.log(`video: ${v.codec_name} ${v.width}x${v.height} ${frameRate(v.r_frame_rate).toFixed(0)}fps pix=${v.pix_fmt} range=${v.color_range || 'unknown'}`);
   console.log(`audio: ${a.codec_name} ${a.sample_rate}Hz ${a.channels}ch`);
   console.log(`duration: ${d.format.duration}s size: ${(d.format.size / 1e6).toFixed(1)}MB`);
   const mv = (vol.match(/mean_volume:\s*([-\d.]+ dB)/) || [])[1];

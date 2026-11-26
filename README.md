@@ -1,7 +1,5 @@
 # PadCraft
 
-**One design. Every layer.**
-
 PadCraft is a browser engineering workstation for RP2040 macropads. A single normalized configuration drives the PCB, switch plate, enclosure source, manufacturing layers and firmware. Inspect a copper pad, isolate its net, follow the remaining airwires and download an entire hardware project without installing a package.
 
 [Open the live workstation](https://aariv.me/padcraft/) | [Read the project story](DEVPOST_UPGRADE.md)
@@ -105,9 +103,9 @@ Run the entire suite with Node 22 or newer:
 npm test
 ```
 
-which runs `node --test --test-reporter=spec test.js ui-test.js drc-test.js pad-lab.test.js`.
+which runs `node --test --test-reporter=spec test.js ui-test.js drc-test.js pad-lab.test.js print-craft.test.js`.
 
-Verified on Node **v26.8.1**: **491 tests passed, 0 failed, 0 skipped**.
+Verified on Node **v26.8.1**: **503 tests passed, 0 failed, 0 skipped**.
 
 The suite includes:
 
@@ -115,6 +113,7 @@ The suite includes:
 - 88 design rule and audit regression tests across the full legal configuration space.
 - 30 ZIP, shipped HTML syntax and DOM behavior tests, including every configuration field, four presets, imports, downloads, keyboard inspection, net isolation, themes, resize and failure recovery.
 - 282 lab tests: SHA-256 known answers and a 0 to 160 byte boundary sweep against Node `crypto`, canonical-JSON ordering, cycle and depth bounds, hostile `#pclab=` and `__proto__` fuzz, CSV formula escaping, digest parity and tamper rejection, preset and matrix sweep invariants against the real engine, ZIP CRC32 verification and fixture-DOM wiring of every lab control.
+- 12 print craft, mobile accessibility and recorder-safety regression tests.
 - A 48-configuration geometry sweep covering every supported matrix size at minimum pitch and margin, with mixed MX/Choc switches and all peripherals.
 - A 20-board KiCad matrix sweep, required sections, pad/net correspondence, duplicate references, numeric geometry and unique identifiers.
 - Actual emitted STL parsing, opposite edge incidence, positive signed volume and independent polygon-area volume comparison.

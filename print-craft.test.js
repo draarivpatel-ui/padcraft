@@ -59,3 +59,14 @@ test('print craft: visible SVG value labels are separated for accessible-name ma
   const lab = fs.readFileSync('pad-lab.js', 'utf8');
   assert.match(lab, /lbl\.textContent = v \+ ' '/);
 });
+
+test('print craft: demo video checks never eval ffprobe output', () => {
+  const recorder = fs.readFileSync('scripts/record-demo.mjs', 'utf8');
+  assert.doesNotMatch(recorder, /\beval\s*\(/);
+  assert.match(recorder, /const frameRate = \(value\) =>/);
+});
+
+test('print craft: brand carries no tagline or helper text', () => {
+  const html = fs.readFileSync('index.html', 'utf8');
+  assert.doesNotMatch(html, /brand-note|Hardware, in harmony/);
+});

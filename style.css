@@ -57,7 +57,6 @@ button:disabled { opacity: .5; cursor: wait; }
 .brand strong { font-size: 21px; letter-spacing: -.7px; }
 .logo { display: grid; place-items: center; position: relative; width: 38px; height: 38px; border: 1px solid var(--copper); border-radius: 9px; font: 700 24px var(--mono); color: var(--copper); background: var(--copper-dim); }
 .logo span { position: absolute; right: 3px; top: -1px; font-size: 15px; }
-.brand-note { font-size: 12px; color: var(--muted); margin-left: 8px; }
 .top-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
 .local-badge { display: flex; gap: 8px; align-items: center; font: 11px var(--mono); color: var(--muted); margin-right: 6px; }
 .live-dot { width: 6px; height: 6px; background: var(--ok); border-radius: 50%; box-shadow: 0 0 0 4px var(--copper-dim); }
@@ -177,7 +176,7 @@ summary:hover { color: var(--copper); }
 .footer-links > span { margin-left: auto; font: 10px var(--mono); }
 @media (min-width: 1560px) { #preview { height: 460px; } }
 @media (max-width: 1160px) {
-  .brand-note, .local-badge { display: none; }
+  .local-badge { display: none; }
   .layout { grid-template-columns: 290px minmax(0, 1fr); }
   .panel { padding: 18px; }
   .info-columns { grid-template-columns: 1fr; gap: 16px; }
