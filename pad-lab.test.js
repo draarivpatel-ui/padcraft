@@ -648,9 +648,14 @@ function mountFixture() {
 }
 
 /* Mount steps one design per macrotask via setTimeout when present; poll on
- * setImmediate so the fixture DOM drains before assertions run. */
-async function until(fn, tries = 400) {
-  for (let i = 0; i < tries; i++) {
+ * setImmediate so the fixture DOM drains before assertions run. The bound is
+ * wall-clock time, not a count of event-loop turns: how many setImmediate
+ * turns fit between two setTimeout(step, 0) callbacks depends on the host's
+ * timer granularity, so a fixed turn count passed on one machine and ran out
+ * on CI before the eighth benchmark row was rendered. */
+async function until(fn, timeoutMs = 20000) {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
     if (fn()) return;
     await new Promise(r => setImmediate(r));
   }
