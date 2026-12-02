@@ -71,6 +71,13 @@ test('utf8Bytes: encodes BMP and astral characters correctly', () => {
   assert.equal(pc.utf8Bytes('mixed Aé中😀').length, new TextEncoder().encode('mixed Aé中😀').length);
 });
 
+test('utf8Bytes and sha256Hex: lone surrogates use the UTF-8 replacement character', () => {
+  for (const s of ['lone\ud800', 'lone\udc00', 'x\ud800y\udc00', '\ud800\ud800', 'edge\udffftail']) {
+    assert.deepEqual([...pc.utf8Bytes(s)], [...new TextEncoder().encode(s)], JSON.stringify(s));
+    assert.equal(pc.sha256Hex(s), crypto.createHash('sha256').update(s, 'utf8').digest('hex'), JSON.stringify(s));
+  }
+});
+
 /* ===================================================================== *
  * 2. Bill of materials
  * ===================================================================== */

@@ -77,6 +77,13 @@ test('utf8: encodes BMP, astral and control bytes', () => {
   assert.equal(lab.utf8('pad\u0000craft').length, 9);
 });
 
+test('utf8 and sha256: lone surrogates use the UTF-8 replacement character', () => {
+  for (const s of ['lone\ud800', 'lone\udc00', 'x\ud800y\udc00', '\ud800\ud800', 'edge\udffftail']) {
+    assert.deepEqual([...lab.utf8(s)], [...new TextEncoder().encode(s)], JSON.stringify(s));
+    assert.equal(lab.sha256Hex(s), ref(s), JSON.stringify(s));
+  }
+});
+
 /* ===================================================================== *
  * 2. Canonical JSON
  * ===================================================================== */

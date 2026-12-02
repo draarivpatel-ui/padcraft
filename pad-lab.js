@@ -27,8 +27,9 @@
   function utf8(text) {
     const s = String(text), out = [];
     for (let i = 0; i < s.length; i++) {
-      const cp = s.codePointAt(i);
+      let cp = s.codePointAt(i);
       if (cp > 0xFFFF) i++;
+      else if (cp >= 0xD800 && cp <= 0xDFFF) cp = 0xFFFD;
       if (cp < 0x80) out.push(cp);
       else if (cp < 0x800) out.push(0xC0 | (cp >> 6), 0x80 | (cp & 63));
       else if (cp < 0x10000) out.push(0xE0 | (cp >> 12), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));

@@ -47,7 +47,7 @@ Verified on Node v26.8.1 with:
 npm test
 ```
 
-**489 passed, 0 failed, 0 skipped.** The suite comprises 90 engine, export, geometry, firmware and CLI tests, 88 design rule and audit regressions, 30 ZIP, HTML and DOM behavior tests, and 281 lab verification tests.
+**505 passed, 0 failed, 0 skipped.** The suite comprises 91 engine, export, geometry, firmware and CLI tests, 89 design rule and audit regressions, 30 ZIP, HTML and DOM behavior tests, 283 lab verification tests, and 12 print craft, mobile accessibility and recorder-safety regression tests.
 
 | Verification | Observed result |
 | --- | --- |
