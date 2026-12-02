@@ -4,7 +4,7 @@
 
 PadCraft is a browser engineering workstation for RP2040 macropads. A single normalized configuration drives the PCB, switch plate, enclosure source, manufacturing layers and firmware. Inspect a copper pad, isolate its net, follow the remaining airwires and download an entire hardware project without installing a package.
 
-[Open the live workstation](https://aariv.me/padcraft/) | [Read the project story](DEVPOST_UPGRADE.md)
+[Open the live workstation](https://aariv.xyz/padcraft/) | [Read the project story](DEVPOST_UPGRADE.md)
 
 ## A five-second demo
 
@@ -26,7 +26,7 @@ These figures come from the shipped presets and the generator checks. Each plate
 
 ## Start locally
 
-Open `index.html` directly in a modern browser. There is no build step, external font, CDN, runtime dependency or network request. The same static files work at `https://aariv.me/padcraft/` on GitHub Pages.
+Open `index.html` directly in a modern browser. There is no build step, external font, CDN, runtime dependency or network request. The same static files work at `https://aariv.xyz/padcraft/` on GitHub Pages.
 
 For an optional local HTTP server:
 
