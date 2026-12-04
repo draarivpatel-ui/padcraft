@@ -11,7 +11,7 @@ PadCraft is an offline browser workstation that turns one normalized macropad co
 
 ## 60-second judge demo script
 
-- 0-8 seconds: Open the live demo and click **48-key stress test**. The hero updates to 48 keys, 7 Gerber layers, and 25 source artifacts; the status line reports a checked design and the routes still to finish.
+- 0-8 seconds: Open the live demo and click **Run 30s Judge Demo** above the fold. The proof card loads the 48-key stress test, runs the live PCB solver and 0.2 mm DRC clearance audit, verifies the 25 artifact manifest, and shows a PASS verdict with the manifest SHA-256.
 - 8-18 seconds: Hover a gold pad in the PCB canvas. The inspection line identifies its component, pad number, net, coordinates, and drill or SMD size. Click the pad to isolate that net and highlight its copper.
 - 18-28 seconds: Use **Isolate net** and the **Airwires** toggle. Point to the routing meter, **Independent export checks**, and **Design rule audit**; dashed airwires honestly show connections left for KiCad rather than claiming a production pass.
 - 28-38 seconds: Click **Studio control**, then edit one **Layer 0 shortcuts** cell. Open **Inspect generated source** and choose `kb.py` or `qmk/studio_control/keymaps/default/keymap.c` in the **Artifact** selector; both firmware formats regenerate from the same matrix.
@@ -25,7 +25,7 @@ A custom macropad should be a small hardware project, yet its decisions spread a
 
 ## What it does
 
-PadCraft turns rows, columns, key pitch, switch type, rotary encoder options, sensor headers, GPIO allocation, and shortcuts into 25 coherent artifacts entirely in the browser. Four showcase buttons demonstrate the range immediately: Studio control, Sensor console, Pocket instrument, and the 48-key stress test. The canvas supports pad inspection, net isolation, layer visibility controls, keyboard navigation, and an honest routing-progress meter. A deterministic DFM lab benchmarks presets, plots matrix scaling against GPIO use, and seals proof briefs with SHA-256.
+PadCraft turns rows, columns, key pitch, switch type, rotary encoder options, sensor headers, GPIO allocation, and shortcuts into 25 coherent artifacts entirely in the browser. Four showcase buttons demonstrate the range immediately: Studio control, Sensor console, Pocket instrument, and the 48-key stress test. A one click judge demo above the fold loads the largest showcase and returns a live proof verdict for the PCB solver, DRC clearance audit, artifact manifest, and design rule audit. The canvas supports pad inspection, net isolation, layer visibility controls, keyboard navigation, and an honest routing-progress meter. A deterministic DFM lab benchmarks presets, plots matrix scaling against GPIO use, and seals proof briefs with SHA-256.
 
 ## How we built it
 
@@ -37,7 +37,7 @@ The hardest defects were hidden behind convincing previews. Gerber headers, pad 
 
 ## Accomplishments
 
-- One live configuration produces a portable PCB, mechanical design, manufacturing bundle, and firmware project with no runtime dependency or build step.
+- One live configuration produces a portable PCB, mechanical design, manufacturing bundle, and firmware project with no runtime dependency or build step. The judge demo compresses that proof into a single above the fold PASS card.
 - The largest showcase generates 48 keys, 105 KiCad footprints, 396 KiCad pad instances, 300 drill and slot operations, and 4,752 closed STL triangles.
 - Every showcase produces 25 artifacts, including seven Gerber layers and separate plated and non-plated drill files.
 - Export round trips parse real emitted KiCad, Gerber, Excellon, STL, KMK, QMK, BOM, and verification content instead of checking only that files exist.

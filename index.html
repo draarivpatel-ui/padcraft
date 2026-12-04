@@ -28,8 +28,13 @@
   </header>
 
   <section class="hero" aria-labelledby="heroTitle">
-    <div class="hero-copy"><h1 id="heroTitle">One design.<br> <span>Every layer.</span></h1></div>
-    <div class="hero-proof" aria-label="Live design summary"><strong id="heroKeys">12</strong><span>keys, one source of truth</span><div class="proof-grid"><div><b id="heroLayers">7</b><span>Gerber layers</span></div><div><b id="heroFiles">25</b><span>source artifacts</span></div></div><p id="heroVerified" class="proof-status">Building and checking the design...</p></div>
+    <div class="hero-copy">
+      <h1 id="heroTitle">One design.<br> <span>Every layer.</span></h1>
+      <p class="hero-problem">One key matrix change can silently desynchronize copper, enclosure geometry, firmware, and manufacturing files before a builder ever notices.</p>
+      <p class="sr-only" id="judgeDemoHelp">Loads the 48-key showcase and reports solver, clearance, manifest, and audit proof.</p>
+      <div class="hero-actions"><button type="button" class="btn primary" id="judgeDemo" aria-describedby="judgeDemoHelp">Run 30s Judge Demo</button></div>
+    </div>
+    <div class="hero-proof" aria-label="Live design summary"><strong id="heroKeys">12</strong><span>keys, one source of truth</span><div class="proof-grid"><div><b id="heroLayers">7</b><span>Gerber layers</span></div><div><b id="heroFiles">25</b><span>source artifacts</span></div></div><p id="heroVerified" class="proof-status">Building and checking the design...</p><div class="judge-proof" id="judgeProof" role="status" aria-live="polite" aria-atomic="true"><span class="judge-proof-kicker">Judge proof</span><strong class="judge-proof-title">Ready for a live pass verdict</strong><p>Run the demo to load the 48-key showcase, solve its PCB model, audit copper clearance, and verify the complete artifact manifest.</p></div></div>
   </section>
 
   <section class="showcase-section" aria-labelledby="showcaseTitle">

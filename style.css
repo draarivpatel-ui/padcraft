@@ -65,7 +65,7 @@ button:disabled { opacity: .5; cursor: wait; }
 .btn.primary { background: var(--copper); color: var(--bg); border-color: var(--copper); }
 .btn.primary:hover { filter: brightness(1.09); }
 .btn.quiet { background: transparent; }
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 45px; align-items: center; max-width: 1480px; margin: 0 auto; padding: 30px 24px 24px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 45px; align-items: center; max-width: 1480px; margin: 0 auto; padding: 30px 24px 24px; }
 .hero h1 { font-size: clamp(38px, 4.2vw, 56px); line-height: 1.08; letter-spacing: -2px; font-weight: 650; margin: 12px 0 14px; }
 .hero h1 br { display: none; }
 .hero h1 span { color: var(--copper); }
@@ -76,6 +76,23 @@ button:disabled { opacity: .5; cursor: wait; }
 .proof-grid b { display: block; font: 20px var(--mono); font-weight: 500; }
 .proof-grid span { font-size: 10px; color: var(--muted); }
 .proof-status { grid-column: 1 / -1; font: 10px/1.6 var(--mono); color: var(--ok); margin: 12px 0 0; }
+.hero-problem { max-width: 64ch; margin: 0; color: var(--muted); font-size: 15px; line-height: 1.55; border-left: 3px solid var(--copper); padding-left: 14px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.judge-proof { grid-column: 1 / -1; margin-top: 14px; padding: 12px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--panel-inset); }
+.judge-proof[data-state="pass"] { border-color: var(--ok); }
+.judge-proof[data-state="fail"] { border-color: var(--bad); }
+.judge-proof-kicker { display: block; color: var(--copper); font: 9px var(--mono); letter-spacing: 1px; }
+.judge-proof-title { display: block; margin-top: 4px; font-size: 13px; font-weight: 650; }
+.judge-proof p { margin: 6px 0 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
+.judge-proof-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.judge-proof-verdict { flex-shrink: 0; border: 1px solid currentColor; border-radius: 4px; padding: 2px 5px; color: var(--muted); font: 9px/1.4 var(--mono); }
+.judge-proof-verdict.pass { color: var(--ok); }
+.judge-proof-verdict.fail { color: var(--bad); }
+.judge-proof-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.judge-proof-item { min-width: 0; border: 1px solid var(--line); border-radius: 6px; padding: 8px; background: var(--panel); }
+.judge-proof-label { display: block; color: var(--muted); font: 8px var(--mono); }
+.judge-proof-value { display: block; margin-top: 3px; color: var(--ink); font-size: 10px; line-height: 1.35; }
+.judge-proof-digest { overflow-wrap: anywhere; font-family: var(--mono); }
 .showcase-section { max-width: 1480px; margin: 0 auto; padding: 0 24px 28px; }
 .showcase-heading { display: flex; justify-content: space-between; gap: 20px; align-items: baseline; margin-bottom: 12px; }
 .showcase-heading h2 { font-size: 15px; font-weight: 500; margin: 0; }
@@ -184,7 +201,7 @@ summary:hover { color: var(--copper); }
   .status-hint { display: none; }
 }
 @media (max-width: 900px) {
-  .hero { gap: 35px; grid-template-columns: minmax(0, 1fr) 230px; }
+  .hero { gap: 35px; grid-template-columns: minmax(0, 1fr) 280px; }
   .hero-proof { padding: 20px; }
   .showcases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .layout { grid-template-columns: 1fr; }
@@ -212,6 +229,7 @@ summary:hover { color: var(--copper); }
   .proof-grid { border: 0; padding: 0; margin-top: 10px; gap: 16px; }
   .proof-grid b { font-size: 17px; display: inline; margin-right: 6px; }
   .proof-status { grid-column: 1 / -1; margin-top: 10px; }
+  .judge-proof-grid { grid-template-columns: 1fr; }
   .showcase-section { padding: 0 16px 18px; }
   .showcase-heading { display: block; }
   .showcases { gap: 8px; }
